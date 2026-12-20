@@ -1,0 +1,11 @@
+.vagrant/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+ssh/
+data/
+config/hosts.json
+ansible/inventory.ini
+./gitattributes
