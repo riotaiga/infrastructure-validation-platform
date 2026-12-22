@@ -144,15 +144,19 @@ With the sample inventory, the CPU check prints `node01 FAIL CPU count: expected
 | --- | --- | --- |
 | 1. Virtual infrastructure | Working lab | Three Ubuntu guests, private networking and passwordless SSH verified in the lab. |
 | 2. Remote discovery | Partial | Hostname, kernel, CPU count, memory, disks and IPv4 inventory work. OS release, filesystem capacity, PCIe devices, link details and kernel logs remain. |
-| 3. Python inventory | Partial | Collection works for two hardcoded names. Configurable targets, identity checks and snapshot timestamps remain. |
+| 3. Python inventory | Partial | The collector checks each reported hostname against the requested node. Configurable targets and snapshot timestamps remain. |
 | 4. Hardware validation | Partial | Four checks run per target. Hostname, OS, filesystem, required interface and device checks, upper limits, fleet summaries and JSON validation reports remain. |
 | 5. Reliability | Partial | SSH timeouts and per-node collection errors work. Retries, structured logs and tracking the outcome of each collection remain. |
 | 6–9. Fleet operations and QA | Planned | Ansible configuration, performance benchmarks, NUMA and PCIe analysis, and pytest regression coverage. |
 | 10–12. Services and deployment | Planned | FastAPI, SQLite history, a fleet dashboard, monitoring, Docker and GitHub Actions. |
 | 13. Hardware extensions | Optional | Physical server management, Redfish, GPU discovery and workload validation on suitable hardware. |
 
-### Next milestone — verify server identity
+### How the collector handles a wrong hostname
 
-The collector currently accepts any nonempty hostname. If an SSH alias points to the wrong machine, the collector can save that machine's data under the requested name. A standalone validation can also read an older snapshot after a failed collection.
+In this lab, each SSH alias matches the target's hostname. If you request `node01` and receive a report from `node02`, the collector prints the following error.
 
-Start with the identity check in [collect-inventory.py](scripts/collect-inventory.py). For this lab, the SSH alias and hostname should match. Accept a matching report, reject a missing or mismatched hostname before saving, preserve the previous snapshot, continue with the other node and return a nonzero exit code on error.
+```text
+node01 ERROR: Expected hostname node01, received 'node02'
+```
+
+A missing or mismatched hostname stops the save for that node. The collector preserves the previous snapshot, continues with the next target and exits with code 1. SSH verifies the host key separately.

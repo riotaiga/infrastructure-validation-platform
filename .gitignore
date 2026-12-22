@@ -8,4 +8,3 @@ ssh/
 data/
 config/hosts.json
 ansible/inventory.ini
-./gitattributes

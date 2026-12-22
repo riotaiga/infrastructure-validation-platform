@@ -1,0 +1,14 @@
+{
+  "node01": {
+    "cpu_count": 1,
+    "min_memory_mib": 950,
+    "min_disk_gib": 64,
+    "private_ip": "192.168.56.251"
+  },
+  "node02": {
+    "cpu_count": 1,
+    "min_memory_mib": 950,
+    "min_disk_gib": 64,
+    "private_ip": "192.168.56.252"
+  }
+}
